@@ -1,6 +1,6 @@
 # Portofolio Muhamad Rafi (RAPXZ)
 
-Situs portofolio gaya Hallmark tema Brutal: kertas putih, garis tinta 3px, aksen kuning asam untuk hover. Tanpa gradien, kartu melayang, atau skill bar.
+Situs portofolio gaya Hallmark tema Arcade: layar CRT ungu tua, huruf Bungee dengan RGB split, aksen ember dan acid, bayangan offset keras. Tanpa gradien, kartu melayang, atau skill bar.
 
 ## Struktur
 
