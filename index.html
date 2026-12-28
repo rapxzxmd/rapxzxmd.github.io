@@ -3,198 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>rapxz@dev: ~/portfolio — Muhamad Rafi</title>
-<meta name="description" content="Portofolio terminal Muhamad Rafi (RAPXZ), developer & creator: animasi, web, dan bot.">
+<title>Muhamad Rafi — Developer &amp; Creator</title>
+<meta name="description" content="Portofolio Muhamad Rafi (RAPXZ), developer dan creator yang bikin web, bot, dan animasi vertikal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#000; --panel:#050805; --line:#1d3a24;
-    --green:#33ff66; --dim:#1f9d4d; --faint:#14703a;
-    --amber:#ffb000; --text:#c8ffd6;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--green);
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
-    font-size:15px; line-height:1.7; padding:1.2rem .8rem 3rem;
-  }
-  /* scanline CRT sangat halus */
-  body::after{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:99;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
-    opacity:.35;
-  }
-  ::selection{background:var(--green);color:#000}
-  a{color:var(--amber);text-decoration:none}
-  a:hover{background:var(--amber);color:#000}
-  .window{max-width:880px;margin:0 auto;border:1px solid var(--line);background:var(--panel);box-shadow:0 0 40px rgba(51,255,102,.07)}
-  .titlebar{display:flex;align-items:center;gap:.55rem;padding:.65rem 1rem;border-bottom:1px solid var(--line);background:#0a120b;position:sticky;top:0;z-index:10}
-  .dot{width:12px;height:12px;border-radius:50%;flex:none}
-  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
-  .titlebar .path{margin-left:.5rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .screen{padding:1.4rem 1.4rem 2rem;overflow-wrap:anywhere}
-  .dim{color:var(--dim)} .faint{color:var(--faint)} .amber{color:var(--amber)} .bright{color:var(--text)}
-  .prompt{color:var(--amber);font-weight:700}
-  .cmd{color:var(--text);font-weight:700}
-  pre.ascii{
-    color:var(--green); line-height:1.15; margin:1.1rem 0 .4rem;
-    font-size:clamp(6.5px,1.85vw,15px); white-space:pre; overflow:hidden;
-    text-shadow:0 0 8px rgba(51,255,102,.45);
-  }
-  .cursor{display:inline-block;width:.62em;height:1.05em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  nav.cmds{margin:1.4rem 0 .4rem;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:.7rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
-  nav.cmds a{color:var(--green)}
-  nav.cmds a:hover{background:var(--green);color:#000}
-  section{margin-top:2.4rem;scroll-margin-top:70px}
-  .out{margin:.55rem 0 0 0;color:var(--text)}
-  .out p{margin-bottom:.8rem;max-width:72ch}
-  table.ls{border-collapse:collapse;width:100%;font-size:.92em}
-  table.ls td{padding:.18rem .9rem .18rem 0;vertical-align:top;white-space:nowrap}
-  table.ls td.name{white-space:normal}
-  .desc{color:var(--dim);display:block;font-size:.92em}
-  ul.skills{list-style:none}
-  ul.skills li{white-space:pre-wrap}
-  .bar{color:var(--green)} .bar .off{color:var(--faint)}
-  ul.contact{list-style:none}
-  ul.contact li{margin:.25rem 0}
-  footer{margin-top:2.8rem;border-top:1px dashed var(--line);padding-top:1rem;color:var(--dim);font-size:.9em}
-  @media (max-width:640px){
-    body{font-size:13.5px;padding:.6rem .4rem 2rem}
-    .screen{padding:1rem .9rem 1.6rem}
-    table.ls td.size,table.ls td.date{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    body::after{display:none}
-    .cursor{animation:none}
-  }
+/* Hallmark · genre: brutal · theme: Brutal · paper: near-white · ink: near-black · accent: acid-yellow (fill only) · type: Libre Franklin */
+:root{
+  --paper:#fafaf7;
+  --ink:#111110;
+  --muted:#5c5c58;
+  --accent:#e8ff2e;
+  --font:"Libre Franklin",system-ui,-apple-system,sans-serif;
+  --border:3px solid var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html{overflow-x:clip}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-weight:400;font-size:17px;line-height:1.55;overflow-x:clip;
+}
+::selection{background:var(--accent);color:var(--ink)}
+a{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;background:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+
+/* Bar atas */
+.topbar{border-bottom:var(--border)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:16px;flex-wrap:wrap}
+.wordmark{font-weight:900;font-size:24px;letter-spacing:-.02em;text-decoration:none;text-transform:uppercase}
+.topbar nav{display:flex;gap:28px}
+.topbar nav a{font-weight:700;text-decoration:none;padding:2px 6px}
+.topbar nav a:hover{background:var(--accent)}
+
+/* Hero */
+.hero{padding:clamp(48px,9vw,110px) 0 clamp(40px,7vw,80px);border-bottom:var(--border)}
+.hero h1{
+  font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.92;
+  font-size:clamp(52px,12.5vw,168px);overflow-wrap:anywhere;
+}
+.hero p{max-width:34em;font-size:clamp(18px,2.4vw,23px);margin:28px 0 36px}
+.actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:14px 28px;border:var(--border)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);color:var(--ink)}
+.btn.frame{background:var(--paper);color:var(--ink)}
+.btn.frame:hover{background:var(--accent)}
+
+/* Section */
+section{padding:clamp(44px,7vw,84px) 0;border-bottom:var(--border)}
+.label{font-size:14px;color:var(--muted);margin-bottom:20px}
+h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;font-size:clamp(34px,6vw,64px);margin-bottom:32px}
+
+/* Indeks proyek */
+.index{border:var(--border)}
+.index a.row{
+  display:grid;grid-template-columns:110px 1fr;gap:8px 28px;align-items:baseline;
+  padding:26px 28px;text-decoration:none;border-bottom:var(--border);background:var(--paper);
+}
+.index a.row:last-child{border-bottom:0}
+.index a.row:hover{background:var(--accent)}
+.index .num{font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.03em}
+.index h3{font-weight:700;font-size:clamp(20px,3vw,28px);line-height:1.15}
+.index p{color:var(--muted);max-width:46em;margin-top:6px}
+.index a.row:hover p{color:var(--ink)}
+
+/* Tentang + skill */
+.about p{max-width:42em;font-size:19px;margin-bottom:18px}
+.skills{list-style:none;border-top:var(--border);margin-top:36px}
+.skills li{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:14px 4px;border-bottom:var(--border);font-weight:700;font-size:18px;
+}
+.skills li span{color:var(--muted);font-weight:400;font-size:15px}
+.skills li:hover{background:var(--accent)}
+.skills li:hover span{color:var(--ink)}
+
+/* Kontak */
+.contact{display:grid;grid-template-columns:1fr 1fr;border:var(--border)}
+.contact a{padding:28px;text-decoration:none;background:var(--paper)}
+.contact a + a{border-left:var(--border)}
+.contact a:hover{background:var(--accent)}
+.contact .where{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+.contact a:hover .where{color:var(--ink)}
+.contact .handle{font-weight:700;font-size:clamp(18px,3vw,26px);overflow-wrap:anywhere}
+
+footer{padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+
+@media (max-width:640px){
+  .index a.row{grid-template-columns:64px 1fr;padding:20px 16px;gap:4px 16px}
+  .contact{grid-template-columns:1fr}
+  .contact a + a{border-left:0;border-top:var(--border)}
+  .topbar nav{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<div class="window">
-  <div class="titlebar">
-    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-    <span class="path">rapxz@dev: ~/portfolio</span>
-  </div>
-  <main class="screen">
 
-    <!-- boot sequence (diketik otomatis oleh JS di bawah) -->
-    <div id="boot" aria-label="Boot sequence"></div>
-
-    <pre class="ascii" aria-label="RAPXZ">██████╗  █████╗ ██████╗ ██╗  ██╗███████╗
-██╔══██╗██╔══██╗██╔══██╗╚██╗██╔╝╚══███╔╝
-██████╔╝███████║██████╔╝ ╚███╔╝   ███╔╝
-██╔══██╗██╔══██║██╔═══╝  ██╔██╗  ███╔╝
-██║  ██║██║  ██║██║     ██╔╝ ██╗███████╗
-╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚══════╝</pre>
-    <p><span class="bright">Muhamad Rafi</span> <span class="dim">—</span> Developer &amp; Creator <span class="cursor" aria-hidden="true"></span></p>
-    <p class="dim">animasi · web · bot — selamat datang di terminal saya.</p>
-
-    <nav class="cmds" aria-label="Navigasi perintah">
-      <a href="#whoami">$ whoami</a>
-      <a href="#projects">$ ls projects/</a>
-      <a href="#skills">$ cat skills.txt</a>
-      <a href="#contact">$ contact --list</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="#atas">Rapxz</a>
+    <nav>
+      <a href="https://github.com/rapxzxmd">GitHub</a>
+      <a href="https://instagram.com/piisecoity_">Instagram</a>
     </nav>
+  </div>
+</header>
 
-    <section id="whoami">
-      <p><span class="prompt">rapxz@dev:~$</span> <span class="cmd">whoami</span></p>
-      <div class="out">
-        <p><span class="amber">muhamad-rafi</span> <span class="dim">(alias</span> RAPXZ<span class="dim">)</span></p>
-        <p>Saya developer &amp; creator yang tertarik pada pengembangan web, bot dan otomasi, serta animasi. Saya senang membuat proyek kecil yang benar-benar bisa dipakai orang: dari template portofolio untuk membantu developer lain, pemutar preview musik di web, sampai seri animasi vertikal untuk media sosial.</p>
-        <p class="dim"># halaman ini adalah rumah portofolio saya di web.</p>
+<main id="atas">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Muhamad<br>Rafi</h1>
+      <p>Developer dan creator yang bikin web, bot, dan animasi vertikal.</p>
+      <div class="actions">
+        <a class="btn solid" href="#proyek">Lihat proyek</a>
+        <a class="btn frame" href="https://github.com/rapxzxmd">GitHub</a>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section id="projects">
-      <p><span class="prompt">rapxz@dev:~$</span> <span class="cmd">ls -la projects/</span></p>
-      <div class="out">
-        <p class="dim">total 3</p>
-        <table class="ls">
-          <tr>
-            <td class="faint">drwxr-xr-x</td><td class="size dim">4.0K</td><td class="date dim">2026-12-28</td>
-            <td class="name"><a href="https://github.com/rapxzxmd/is-a-dev-portfolio-template">is-a-dev-portfolio-template/</a>
-              <span class="desc"># template portofolio + panduan claim subdomain is-a.dev sesuai aturan resmi</span></td>
-          </tr>
-          <tr>
-            <td class="faint">-rwxr-xr-x</td><td class="size dim">1.2M</td><td class="date dim">2026-12-20</td>
-            <td class="name"><a href="https://github.com/rapxzxmd">spotify-preview-web</a>
-              <span class="desc"># pemutar preview Spotify resmi di web, watermark Creator RAPXZ</span></td>
-          </tr>
-          <tr>
-            <td class="faint">drwxr-xr-x</td><td class="size dim">860M</td><td class="date dim">2026-12-15</td>
-            <td class="name"><a href="https://instagram.com/piisecoity_">seri-animasi-vertikal/</a>
-              <span class="desc"># animasi cerita keluarga format vertikal untuk TikTok</span></td>
-          </tr>
-        </table>
+  <section id="proyek">
+    <div class="wrap">
+      <p class="label">Indeks proyek</p>
+      <h2>Proyek</h2>
+      <div class="index">
+        <a class="row" href="https://github.com/rapxzxmd/is-a-dev-portfolio-template">
+          <span class="num">01</span>
+          <span>
+            <h3>Template portofolio is-a.dev</h3>
+            <p>Template portofolio dan panduan berbahasa Indonesia untuk claim subdomain is-a.dev sesuai aturan resmi.</p>
+          </span>
+        </a>
+        <a class="row" href="https://github.com/rapxzxmd">
+          <span class="num">02</span>
+          <span>
+            <h3>Spotify Preview Web</h3>
+            <p>Pemutar preview Spotify resmi di web, dengan watermark Creator RAPXZ.</p>
+          </span>
+        </a>
+        <a class="row" href="https://instagram.com/piisecoity_">
+          <span class="num">03</span>
+          <span>
+            <h3>Seri animasi vertikal</h3>
+            <p>Animasi cerita keluarga format vertikal untuk TikTok.</p>
+          </span>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="skills">
-      <p><span class="prompt">rapxz@dev:~$</span> <span class="cmd">cat skills.txt</span></p>
-      <div class="out">
-        <ul class="skills">
-          <li>html/css    <span class="bar">[########<span class="off">--</span>]</span> <span class="dim"># layout, responsif, animasi CSS</span></li>
-          <li>javascript  <span class="bar">[#######<span class="off">---</span>]</span> <span class="dim"># DOM, fetch API, otomasi</span></li>
-          <li>git/github  <span class="bar">[#######<span class="off">---</span>]</span> <span class="dim"># repo, Pages, pull request</span></li>
-          <li>bot         <span class="bar">[######<span class="off">----</span>]</span> <span class="dim"># bot &amp; tools kecil yang berguna</span></li>
-          <li>animasi     <span class="bar">[########<span class="off">--</span>]</span> <span class="dim"># cerita vertikal, editing</span></li>
-        </ul>
+  <section id="tentang">
+    <div class="wrap about">
+      <p class="label">Tentang</p>
+      <h2>Tentang saya</h2>
+      <p>Saya Muhamad Rafi, dikenal juga sebagai RAPXZ. Saya tertarik pada tiga hal: animasi, web, dan bot. Saya senang membuat proyek kecil yang benar-benar bisa dipakai orang, lalu membagikannya supaya orang lain bisa belajar dari situ.</p>
+      <p>Halaman ini rumah portofolio saya di web. Semua proyek di atas adalah karya saya sendiri.</p>
+      <ul class="skills">
+        <li>HTML dan CSS <span>layout, responsif</span></li>
+        <li>JavaScript <span>DOM, API, otomasi</span></li>
+        <li>Git dan GitHub <span>repo, Pages, pull request</span></li>
+        <li>Bot <span>tools kecil yang berguna</span></li>
+        <li>Animasi <span>cerita vertikal, editing</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap">
+      <p class="label">Kontak</p>
+      <h2>Hubungi saya</h2>
+      <div class="contact">
+        <a href="https://github.com/rapxzxmd">
+          <span class="where">GitHub</span>
+          <span class="handle">github.com/rapxzxmd</span>
+        </a>
+        <a href="https://instagram.com/piisecoity_">
+          <span class="where">Instagram</span>
+          <span class="handle">instagram.com/piisecoity_</span>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <section id="contact">
-      <p><span class="prompt">rapxz@dev:~$</span> <span class="cmd">contact --list</span></p>
-      <div class="out">
-        <ul class="contact">
-          <li><span class="dim">github&nbsp;&nbsp;&nbsp;→</span> <a href="https://github.com/rapxzxmd">github.com/rapxzxmd</a></li>
-          <li><span class="dim">instagram →</span> <a href="https://instagram.com/piisecoity_">instagram.com/piisecoity_</a></li>
-          <li><span class="dim">website&nbsp;&nbsp;→</span> <a href="https://rapxzxmd.github.io">rapxzxmd.github.io</a> <span class="faint">(segera: rapxz.is-a.dev)</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <footer>
-      <p><span class="prompt">rapxz@dev:~$</span> <span class="cmd">exit</span></p>
-      <p>© <span id="year"></span> Muhamad Rafi (RAPXZ) — dibangun dengan satu file HTML. <span class="cursor" aria-hidden="true"></span></p>
-    </footer>
-  </main>
-</div>
+<footer>
+  <div class="wrap">
+    <span>Muhamad Rafi (RAPXZ)</span>
+    <span id="year">2026</span>
+  </div>
+</footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Boot sequence: ketik baris demi baris, lalu selesai.
-  // Menghormati prefers-reduced-motion: tampilkan langsung tanpa animasi.
-  const lines = [
-    'RAPXZ BIOS v1.0 — memuat portofolio...',
-    '[ OK ] animasi.module',
-    '[ OK ] web.module',
-    '[ OK ] bot.module',
-    'login: rapxz',
-    'Selamat datang. Ketik perintah di bawah, atau klik untuk melompat.'
-  ];
-  const boot = document.getElementById('boot');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function renderBoot(upto, partial){
-    let html = '';
-    for (let i = 0; i < upto; i++) html += '<p class="dim">' + lines[i] + '</p>';
-    if (partial !== undefined) html += '<p class="dim">' + partial + '<span class="cursor"></span></p>';
-    boot.innerHTML = html;
-  }
-  if (reduced) {
-    renderBoot(lines.length);
-  } else {
-    let li = 0, ci = 0;
-    (function type(){
-      if (li >= lines.length) { renderBoot(lines.length); return; }
-      ci++;
-      renderBoot(li, lines[li].slice(0, ci));
-      if (ci >= lines[li].length) { li++; ci = 0; setTimeout(type, 160); }
-      else setTimeout(type, 14);
-    })();
-  }
 </script>
 </body>
 </html>
