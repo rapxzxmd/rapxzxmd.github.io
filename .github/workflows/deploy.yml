@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extract source archive and sync repository
+        if: hashFiles('simplefolio-rapxz-full.zip') != ''
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/simplefolio-src
+          mkdir -p /tmp/simplefolio-src
+          unzip -q simplefolio-rapxz-full.zip -d /tmp/simplefolio-src
+          PKG=$(find /tmp/simplefolio-src -maxdepth 3 -name package.json -not -path '*/node_modules/*' | head -n 1)
+          test -n "$PKG"
+          SRC=$(dirname "$PKG")
+          echo "Source root: $SRC"
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/deploy.yml' "$SRC"/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Replace site with Simplefolio source"
+            git push origin HEAD:main
+          fi
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npm run build -- --base=/
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
