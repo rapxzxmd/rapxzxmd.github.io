@@ -31,7 +31,7 @@ jobs:
           test -n "$PKG"
           SRC=$(dirname "$PKG")
           echo "Source root: $SRC"
-          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/deploy.yml' "$SRC"/ ./
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/*.yml' --exclude='.github/workflows/*.yaml' "$SRC"/ ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
